@@ -1,0 +1,100 @@
+server:
+  address: localhost
+  port: 9090
+spring:
+  application:
+    name: API-GATEWAY
+  config:
+    import: "optional:configserver:http://localhost:9296"
+  cloud:
+    gateway:
+      httpclient:
+        wiretap: true
+      httpserver:
+        wiretap: true
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      routes:
+        - id : USER-SERVICE
+          uri: lb://USER-SERVICE
+          predicates:
+            - Path=/authentication/**
+          filters:
+            - name: CircuitBreaker
+              args:
+                name: USER-SERVICE
+                fallbackuri: forward:/userServiceFallback
+        - id : ORDER-SERVICE
+          uri: lb://ORDER-SERVICE
+          predicates:
+            - Path=/order/**
+          filters:
+            - name: AuthenticationFilter
+            - name: CircuitBreaker
+              args:
+                name: ORDER-SERVICE
+                fallbackuri: forward:/orderServiceFallback
+        - id: PRODUCT-SERVICE
+          uri: lb://PRODUCT-SERVICE
+          predicates:
+            - Path=/product/**
+          filters:
+            - name: AuthenticationFilter
+            - name: CircuitBreaker
+              args:
+                name: PRODUCT-SERVICE
+                fallbackuri: forward:/productServiceFallback
+        - id: PAYMENT-SERVICE
+          uri: lb://PAYMENT-SERVICE
+          predicates:
+            - Path=/payment/**
+          filters:
+            - name: AuthenticationFilter
+            - name: CircuitBreaker
+              args:
+                name: PAYMENT-SERVICE
+                fallbackuri: forward:/paymentServiceFallback
+      globalcors:
+        cors-configurations:
+          '[/**]':
+             allowedOrigins: "*"
+             allowedMethods: "*"
+             allowedHeaders: "*"
+  data:
+    redis:
+      database: 0
+      host: localhost
+      port: 6379
+      username: prateek
+      password: pwdRedis	
+# ReplenishRate How many Requests are allowed per second duration
+# BurstCapacity How many Request are allowed in 1 second burst of I/O operations
+
+management:
+  endpoint:
+    gateway:
+      access: unrestricted
+  endpoints:
+    web:
+      exposure:
+        include: gateway
+
+eureka:
+  client:
+    fetch-registry: true
+    register-with-eureka: true
+    service-url:
+      defaultZone: ${EUREKA_SERVER_ADDRESS:http://localhost:8761/eureka}
+logging:
+  level:
+    '[root]': DEBUG
+    '[reactor.netty.http.client]': DEBUG
+    '[reactor.netty.http.server]': DEBUG
+    '[org.springframework.web.reactive]': DEBUG
+    '[org.springframework.http.server.reactive]': DEBUG
+
+
+userBaseUrl: http://localhost:8085
+secret-key: 46738692567b6b1b90a42c8237339edded9bae8adcf6947a9e013dbbe7542c48

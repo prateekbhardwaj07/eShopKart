@@ -1,0 +1,18 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: VALIDATION-SERVICE
+  config:
+    import: "optional:configserver:http://localhost:9296"
+management:
+  zipkin:
+    tracing:
+      endpoint: localhost:9411
+  tracing:
+    sampling:
+      probability: 1.0
+logging:
+  file:
+    name: logs/validation-service.log

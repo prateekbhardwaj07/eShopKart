@@ -1,0 +1,51 @@
+spring:
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:3306/users
+    username: root
+    password: root@123
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
+    hibernate:
+      ddl-auto: update
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+    show-sql: true
+  application:
+    name: USER-SERVICE
+  data:
+    redis: 
+      host: localhost
+      database: 0
+      port: 6379
+      timeout: 60000
+
+server:
+  port: 8085
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_SERVER_ADDRESS:http://localhost:8761/eureka}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+logging:
+  file:
+    name: logs/user-service.log
+
+
+#management:
+#  zipkin:
+#    tracing:
+#      endpoint: localhost:9411
+#  tracing:
+#    sampling:
+#      probability: 1.0
+
+secret-key: 46738692567b6b1b90a42c8237339edded9bae8adcf6947a9e013dbbe7542c48
+expiryTimeOut: 3600000
+authority-key: authorities
+cache-token-key: TOKEN_KEY

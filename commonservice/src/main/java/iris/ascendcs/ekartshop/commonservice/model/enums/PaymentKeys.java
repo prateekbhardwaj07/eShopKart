@@ -1,0 +1,11 @@
+package iris.ascendcs.ekartshop.commonservice.model.enums;
+
+public enum PaymentKeys {
+	CUSTOMER_NAME, 
+	CARD_NUMBER, CARD_EXPIRY_TS, CARD_CVV, CARD_HOLDER, CARD_MERCHANT, 
+	VOUCHER_CODE, 
+	CUSTOMERID, BANK_ACCNUM, TXN_PIN,
+	BANK_CHARGES, INTEREST_RATE, DURATION,
+	WALLET_ID, WALLET_PWD,
+	VPA;
+}
